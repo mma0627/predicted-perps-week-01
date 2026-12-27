@@ -1,0 +1,24 @@
+{
+  "slug": "predicted-perps-week-01",
+  "asset_class": "crypto",
+  "time_in_force": "gtc",
+  "symbols": [
+    "BTC-PERP.HYPERLIQUID",
+    "ETH-PERP.HYPERLIQUID",
+    "SOL-PERP.HYPERLIQUID"
+  ],
+  "per_symbol_frac": {
+    "BTC-PERP.HYPERLIQUID": 0.06,
+    "ETH-PERP.HYPERLIQUID": 0.045,
+    "SOL-PERP.HYPERLIQUID": 0.03,
+    "default": 0.03
+  },
+  "total_frac": 0.14,
+  "ma": {
+    "fast": 12,
+    "slow": 48,
+    "threshold": 0.003
+  },
+  "poll_sec": 300,
+  "max_changes_per_day": 4
+}
