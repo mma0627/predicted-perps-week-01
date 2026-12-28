@@ -8,11 +8,10 @@ Conservative paper-trading bot for the make.fun / predicted.gg race `predicted-p
 scored by annualized MPPM(gamma=10). Long/flat only, no shorting, no leverage.
 
 ## Strategy
-- Inverse-volatility per-symbol caps and a hard total-exposure cap (see `config.json`),
-  sized for gamma=10 variance drag rather than raw return.
-- Slow moving-average trend filter (5-minute sampling); enter only on a clear
-  fast-over-slow gap, exit when the trend breaks. Prediction contracts use
-  price-scaled sizing and tight spread filters instead of momentum churn.
+- Mean reversion, the opposite of trend following: buy BTC/ETH/SOL only
+  after price stretches below its 4-hour mean (z < -1, add at z < -2),
+  sell into the snap back (z > -0.2), with a 12-hour time stop.
+- Per-symbol caps and a hard 14% total-exposure cap (see `config.json`).
 - Kill switches anchored to UTC days (the scoring splits): halve exposure at
   -0.5% day PnL, flat at -0.8%, halt at -2% from peak; per-symbol -3% hard stop.
 - Every race order is tagged `client_order_id = mf1.<commit8>.<n>` with a
